@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Software Research Agent
 
-## Getting Started
+Chat app for enterprise software research: ask a question → web search (Tavily) → structured AI report with interactive tabs for overview, comparisons, plans, and trusted links.
 
-First, run the development server:
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy env template and add your API keys:
+
+```bash
+copy .env.example .env.local
+```
+
+Edit `.env.local`:
+
+```
+TAVILY_API_KEY=your-tavily-key
+GEMINI_API_KEY=your-gemini-key
+LLM_PROVIDER=gemini
+```
+
+Optional fallback:
+
+```
+OPENAI_API_KEY=your-openai-key
+```
+
+3. Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open **http://localhost:3000** (or the port shown in the terminal).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Restart `npm run dev` after changing `.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Example
 
-## Learn More
+Ask: **Tell me about PeopleSoft in Oracle**
 
-To learn more about Next.js, take a look at the following resources:
+The agent returns:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Overview** — summary plus expandable highlight cards (purpose, functionality, deployment, etc.)
+- **Compare** — toggle products side-by-side with pros/cons (when alternatives appear in search results)
+- **Plans** — editions, licensing, or pricing notes with official links when available
+- **Trusted links** — official vendor, documentation, pricing, and download URLs
+- **Research sources** — citations from the web search
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API keys
 
-## Deploy on Vercel
+| Key | Purpose |
+|-----|---------|
+| `TAVILY_API_KEY` | Web search (required) |
+| `GEMINI_API_KEY` or `OPENAI_API_KEY` | LLM answer generation (at least one) |
+| `LLM_PROVIDER` | `gemini` or `openai` (default: `openai`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Check key status: **http://localhost:3000/api/health**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Troubleshooting
+
+- **LLM quota exceeded** — add billing/credits to OpenAI or Gemini, or wait for rate limits to reset. Prefer `LLM_PROVIDER=gemini` if OpenAI quota is exhausted.
+- **Missing keys** — ensure `.env.local` exists in the project root and restart the dev server.
