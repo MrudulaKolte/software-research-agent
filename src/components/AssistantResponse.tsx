@@ -242,7 +242,7 @@ export function AssistantResponse({
   const currentTab = tabs.some((t) => t.id === activeTab) ? activeTab : "overview";
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800/80 sm:p-5">
       <div className="prose prose-slate max-w-none text-[15px] leading-relaxed">
         <ReactMarkdown>{data.summary}</ReactMarkdown>
       </div>
